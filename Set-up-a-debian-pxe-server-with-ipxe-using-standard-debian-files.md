@@ -1,23 +1,17 @@
 Download [debian netinst iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-10.3.0-amd64-netinst.iso), burn it to a cd or a usb and install. Just the minimal install will suffice.
 
-As root user install dnsmasq and atool. atool is just a script to extract compressed files easily.
+As root user install dnsmasq and ipxe
 ```
-apt-get install dnsmasq 
+apt-get install dnsmasq ipxe
 ```
-Download and extract latest release of FOG. At this moment is 1.5.8
-```
-wget https://github.com/FOGProject/fogproject/archive/1.5.8.tar.gz
-aunpack 1.5.8.tar.gz
-```
-
 Create a new folder for the tftp-root and ipxe.
 ```
 mkdir -p /home/tftp/ipxe
 ```
-Copy needed files. We use 'grub-mkimage' command to create custom grub images with some data from the server. This is mandatory because we are using a dhcp proxy server and grub doesn't get all the necessary info.
+Copy needed files.
 ```
-cp fogproject-1.5.8/packages/tftp/snponly.efi /home/tftp/ipxe/
-cp fogproject-1.5.8/packages/tftp/undionly.kpxe /home/tftp/ipxe/
+cp /usr/lib/ipxe/ipxe.efi /home/tftp/ipxe/
+cp /usr/lib/ipxe/undionly.kpxe /home/tftp/ipxe/
 ```
 
 Create a simple "Hello world" file for the menu.
@@ -50,10 +44,14 @@ bind-dynamic
 dhcp-range=192.168.1.54,proxy
 enable-tftp
 tftp-root=/home/tftp
-pxe-service=x86PC, "ipxe bios", ipxe/undionly.kpxe
-pxe-service=x86-64_efi, "ipxe efi", ipxe/snponly.efi
+dhcp-match=ipxe,175
+dhcp-boot=net:ipxe,default.ipxe
+pxe-service=#ipxe,x86PC, "ipxe bios", ipxe/undionly.kpxe
+pxe-service=#ipxe,x86-64_efi, "ipxe efi", ipxe/ipxe.efi
 ```
-'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface and network address.
+Little explanation: dnsmasq asks if the client is using ipxe (code 175). If it's true, it offers the default.ipxe script to boot. If it's false ("#" simbol means "not") it tells the client to boot with according ipxe file. After that the client boots via ipxe, so code 175 becomes true and it gets the script.
+
+'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface name and network address.
 You can get your interface name with
 ```
 ip -o link | grep "state UP" | awk '{print substr($2, 1, length($2)-1)}'
