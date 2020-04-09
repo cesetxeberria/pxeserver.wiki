@@ -4,7 +4,7 @@ First of all we have to prepare our PXE server using one of these bootloaders
 * [GRUB](https://github.com/cesetxeberria/pxeserver/wiki/GRUB)
 * [ipxe](https://github.com/cesetxeberria/pxeserver/wiki/ipxe)
 
-We also need to configure a nfs server.
+We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
 
 Download a debian live image from [here](https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso).
 ```
