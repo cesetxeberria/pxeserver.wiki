@@ -1,5 +1,3 @@
-### Pxelinux
-
 Pros:
 * Simple to configure.
 * Easy to read config files.
