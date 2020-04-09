@@ -18,5 +18,7 @@ In this wiki we will focus on the third case, because we already have a dhcp ser
 
 # How to configure a PXE server
 ## With debian & pxelinux
+https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-debian-pxe-server-with-syslinux
 ## With debian & grub
+
 ## With debian & ipxe
