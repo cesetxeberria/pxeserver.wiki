@@ -57,7 +57,7 @@ If using ipxe
 :ubuntulive
 kernel /livecds/ubuntu/vmlinuz
 initrd /livecds/ubuntu/initrd
-imgargs vmlinuz initrd=initrd panic=10 ro boot=squash netbot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac}
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu network ksdevice=bootif BOOTIF=${netX/mac}
 boot ||
 goto MENU
 ```
