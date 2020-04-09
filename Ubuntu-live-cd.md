@@ -44,12 +44,12 @@ If using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Ubuntu live" {
-   linux /livecds/ubuntu/vmlinuz panic=10 ro boot=squash netbot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu
+   linux kernelak/ubuntu/vmlinuz panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu network ksdevice=bootif
    initrd /livecds/ubuntu/initrd.img
 }
 ```
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last part of the first command (ksdevice=bootif BOOTIF=${netX/mac}) is very important. When Ubuntu boots tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last part of the first command (ksdevice=bootif) is very important. When Ubuntu boots tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
 If using ipxe
 >nano /home/tftp/default.ipxe
