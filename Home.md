@@ -6,7 +6,7 @@ Pros:
 * Simple to configure.
 * Easy to read config files.
 
-Cons:FOG's precompiled files
+Cons:
 * Need separate files for EFI and bios.
 * Can't do secure boot.
 * Can't load Windows WIM fles in EFI or bios mode
@@ -16,7 +16,7 @@ Cons:FOG's precompiled files
 Pros:
 * Same configuration for EFI & bios mode.
 * Flexible menus.
-* Can do secure boot.
+* Can do secure boot. But NOT in dhcp-proxy mode.
 
 Cons:
 * Not so simple to configure. Menu files can be a pain in the ass.
