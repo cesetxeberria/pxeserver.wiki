@@ -43,10 +43,12 @@ Last line (ipappend 2) is very important. When Ubuntu boots tries to get an ip a
 If using grub
 >nano /home/tftp/grub/grub.cfg
 ```
-menuentry "Ubuntu live" {
-   linux kernelak/ubuntu/vmlinuz panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu network ksdevice=bootif
-   initrd /livecds/ubuntu/initrd.img
+menuentry "Ubuntu" {
+   set gfxpayload=keep
+   linux kernelak/ubuntu/vmlinuz panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu ksdevice=bootif
+   initrd kernelak/ubuntu/initrd.img
 }
+
 ```
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
 Last part of the first command (ksdevice=bootif) is very important. When Ubuntu boots tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
@@ -55,9 +57,9 @@ If using ipxe
 >nano /home/tftp/default.ipxe
 ```
 :ubuntulive
-kernel /livecds/ubuntu/vmlinuz
-initrd /livecds/ubuntu/initrd
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu network ksdevice=bootif BOOTIF=${netX/mac}
+kernel kernelak/ubuntu/vmlinuz
+initrd kernelak/ubuntu/initrd.img
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu ksdevice=bootif
 boot ||
 goto MENU
 ```
