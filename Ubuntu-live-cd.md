@@ -44,8 +44,8 @@ If using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Ubuntu live" {
- linux /livecds/ubuntu/vmlinuz panic=10 ro boot=squash netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac} 
- initrd /livecds/ubuntu/initrd
+   linux /livecds/ubuntu/vmlinuz panic=10 ro boot=squash netbot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu
+   initrd /livecds/ubuntu/initrd.img
 }
 ```
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
