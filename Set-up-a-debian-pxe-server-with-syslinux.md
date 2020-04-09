@@ -55,5 +55,5 @@ Restart dnsmasq
 ```
 systemctl restart dnsmasq
 ```
-Now you can try to pxe boot your client. If you shoud see this screen
+Now you can try to pxe boot your client. You shoud see this screen
 ![](https://github.com/cesetxeberria/pxeserver/blob/master/syslinuxhello.png)
