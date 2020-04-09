@@ -14,7 +14,7 @@ Create a new folder for the tftp-root and ipxe.
 ```
 mkdir -p /home/tftp/ipxe
 ```
-Copy needed files. We use 'grub-mkimage' command to create custom grub images with some data from the server. This is mandatory because we are using a dhcp proxy server and grub doesn't get all the necessary info.
+Copy needed files.
 ```
 cp fogproject-1.5.8/packages/tftp/snponly.efi /home/tftp/ipxe/
 cp fogproject-1.5.8/packages/tftp/undionly.kpxe /home/tftp/ipxe/
@@ -53,7 +53,7 @@ tftp-root=/home/tftp
 pxe-service=x86PC, "ipxe bios", ipxe/undionly.kpxe
 pxe-service=x86-64_efi, "ipxe efi", ipxe/snponly.efi
 ```
-'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface and network address.
+'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface name and network address.
 You can get your interface name with
 ```
 ip -o link | grep "state UP" | awk '{print substr($2, 1, length($2)-1)}'
