@@ -9,6 +9,10 @@ We can even combine them using one of them for bios and another one for UEFI.
 ## Secure boot
 The only way to pxe-boot a computer using secure boot is to use grub. Sadly, when using a dhcp-proxy server grub doesn't get all the necessary info. So you must use a proper dhcp server.
 
+## Configure an NFS server
+Even it is not mandatory, a NFS server will be very helpful for booting linux live systems or installing Windows from the net.
+
+[How to configure a NFS server](https://github.com/cesetxeberria/pxeserver/wiki/Linux-installers)
 # What can I boot with my PXE server
 * [Linux installers](https://github.com/cesetxeberria/pxeserver/wiki/Linux-installers)
 * [Linux live systems](https://github.com/cesetxeberria/pxeserver/wiki/Linux-live-systems)
