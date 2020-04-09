@@ -45,8 +45,8 @@ If using grub
 ```
 menuentry "Ubuntu" {
    set gfxpayload=keep
-   linux kernelak/ubuntu/vmlinuz panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu ksdevice=bootif
-   initrd kernelak/ubuntu/initrd.img
+   linux /livecds/ubuntu/vmlinuz panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/livecds/ubuntu ksdevice=bootif
+   initrd /livecds/ubuntu/initrd.img
 }
 
 ```
@@ -57,9 +57,9 @@ If using ipxe
 >nano /home/tftp/default.ipxe
 ```
 :ubuntulive
-kernel kernelak/ubuntu/vmlinuz
-initrd kernelak/ubuntu/initrd.img
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/kernelak/ubuntu ksdevice=bootif
+kernel /livecds/ubuntu/vmlinuz
+initrd /livecds/ubuntu/initrd.img
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=casper netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/irudiak/tftp/livecds/ubuntu ksdevice=bootif
 boot ||
 goto MENU
 ```
