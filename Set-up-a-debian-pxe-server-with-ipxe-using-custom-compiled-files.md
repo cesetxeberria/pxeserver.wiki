@@ -1,23 +1,43 @@
 Download [debian netinst iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-10.3.0-amd64-netinst.iso), burn it to a cd or a usb and install. Just the minimal install will suffice.
 
-As root user install dnsmasq and atool. atool is just a script to extract compressed files easily.
+As root user install dnsmasq.
 ```
 apt-get install dnsmasq 
 ```
-Download and extract latest release of FOG. At this moment is 1.5.8
-```
-wget https://github.com/FOGProject/fogproject/archive/1.5.8.tar.gz
-aunpack 1.5.8.tar.gz
-```
-
 Create a new folder for the tftp-root and ipxe.
 ```
 mkdir -p /home/tftp/ipxe
 ```
-Copy needed files. We use 'grub-mkimage' command to create custom grub images with some data from the server. This is mandatory because we are using a dhcp proxy server and grub doesn't get all the necessary info.
+Create an ipxe script to embed in the boot files.
+>nano /home/tftp/embed.ipxe
 ```
-cp fogproject-1.5.8/packages/tftp/snponly.efi /home/tftp/ipxe/
-cp fogproject-1.5.8/packages/tftp/undionly.kpxe /home/tftp/ipxe/
+#!ipxe
+dhcp && goto netboot || goto dhcperror
+
+:dhcperror
+prompt --key s --timeout 10000 DHCP failed, hit 's' for the iPXE shell; reboot in 10 seconds && shell || reboot
+
+:netboot
+chain tftp://192.168.1.45/default.ipxe ||
+prompt --key s --timeout 10000 Chainloading failed, hit 's' for the iPXE shell; reboot in 10 seconds && shell || reboot
+```
+The ip number is just an example, must be replaced with your own ip address.  
+You can get your ip address with
+```
+hostname -I
+```
+Download and compile ipxe, embedding previously created file.
+```
+git clone https://github.com/ipxe/ipxe
+cd ipxe/src
+make bin-x86_64-efi/snponly.efi EMBED=/home/tftp/embed.ipxe
+make bin/undionly.kpxe EMBED=/home/tftp/embed.ipxe
+```
+
+Copy needed files. 
+```
+cp ipxe/bin-x86_64-efi/snponly.efi /home/tftp/ipxe/
+cp ipxe/bin/undionly.kpxe /home/tftp/ipxe/
 ```
 
 Create a simple "Hello world" file for the menu.
