@@ -1,1 +1,1 @@
-Debian installer
+[Debian installer](https://github.com/cesetxeberria/pxeserver/wiki/Add-the-Debian-installer-to-our-PXE-server)
