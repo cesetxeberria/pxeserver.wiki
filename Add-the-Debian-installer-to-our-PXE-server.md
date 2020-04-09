@@ -56,16 +56,16 @@ If using ipxe
 >nano /home/tftp/default.ipxe
 ```
 :debianinstall32
-kernel /installers/debian/i386/linux  
+kernel /installers/debian/i386/linux
 initrd /installers/debian/i386/initrd.gz
-imgargs vga=788 quiet
+imgargs linux initrd=initrd.gz vga=788
 boot ||
 goto MENU
 
 :debianinstall64
-kernel /installers/debian/amd64/linux  
+kernel /installers/debian/amd64/linux
 initrd /installers/debian/amd64/initrd.gz
-imgargs vga=788 quiet
+imgargs linux initrd=initrd.gz vga=788
 boot ||
 goto MENU
 ```
