@@ -12,7 +12,7 @@ The only way to pxe-boot a computer using secure boot is to use grub. Sadly, whe
 ## Configure an NFS server
 Even it is not mandatory, a NFS server will improve your server. It can be used for booting linux live systems or installing Windows from the net.
 
-[How to configure a NFS server](https://github.com/cesetxeberria/pxeserver/wiki/Linux-installers)
+[How to configure a NFS server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server)
 # What can I boot with my PXE server
 * [Linux installers](https://github.com/cesetxeberria/pxeserver/wiki/Linux-installers)
 * [Linux live systems](https://github.com/cesetxeberria/pxeserver/wiki/Linux-live-systems)
