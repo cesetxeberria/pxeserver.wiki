@@ -1,14 +1,14 @@
 # How to configure a PXE server
 ## With Debian & dnsmasq as proxyDHCP
 We can use 3 different boot loaders
-* Pxelinux
-* Grub
-* ipxe
+* [Pxelinux](https://github.com/cesetxeberria/pxeserver/wiki/Pxelinux)
+* [GRUB](https://github.com/cesetxeberria/pxeserver/wiki/GRUB)
+* [ipxe](https://github.com/cesetxeberria/pxeserver/wiki/ipxe)
 
 ## Secure boot
 The only way to pxe-boot a computer using secure boot is to use grub. Sadly, when using a dhcp-proxy server grub doesn't get all the necessary info. So you must use a proper dhcp server.
 
 # What can I boot with my PXE server
-* Linux installers
-* Linux live systems
-* Windows installer
+* [Linux installers](https://github.com/cesetxeberria/pxeserver/wiki/Linux-installers)
+* [Linux live systems](https://github.com/cesetxeberria/pxeserver/wiki/Linux-live-systems)
+* [Windows installer](https://github.com/cesetxeberria/pxeserver/wiki/Windows-installer)
