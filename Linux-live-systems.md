@@ -1,0 +1,2 @@
+Debian livecd
+Ubuntu livecd
