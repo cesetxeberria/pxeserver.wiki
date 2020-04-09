@@ -42,14 +42,14 @@ tftp-root=/home/tftp
 pxe-service=x86PC, "syslinux bios", syslinux/bios/pxelinux
 pxe-service=x86-64_efi, "syslinux efi", syslinux/efi/syslinux.efi
 ```
-'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface and ip address.
+'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface and network address.
 You can get your interface name with
 ```
 ip -o link | grep "state UP" | awk '{print substr($2, 1, length($2)-1)}'
 ```
-And your ip address with
+And your network address with
 ```
-hostname -I
+ip route show | grep src | awk '{print substr($1, 1, length($1)-3)}'
 ```
 Restart dnsmasq
 ```
