@@ -5,6 +5,7 @@ We can use 3 different boot loaders
 * [GRUB](https://github.com/cesetxeberria/pxeserver/wiki/GRUB)
 * [ipxe](https://github.com/cesetxeberria/pxeserver/wiki/ipxe)
 
+We can even combine them using one of them for bios and another one for UEFI.
 ## Secure boot
 The only way to pxe-boot a computer using secure boot is to use grub. Sadly, when using a dhcp-proxy server grub doesn't get all the necessary info. So you must use a proper dhcp server.
 
