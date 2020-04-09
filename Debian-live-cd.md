@@ -57,7 +57,7 @@ If using ipxe
 :debianlive
 kernel /livecds/debian/vmlinuz
 initrd /livecds/debian/initrd.img
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/tftp/livecds/debian ksdevice=bootif      
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif      
 boot ||
 goto MENU
 ```
