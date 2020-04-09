@@ -15,6 +15,7 @@ grub-mkimage -d /usr/lib/grub/i386-pc/ -O i386-pc-pxe -o /home/tftp/grub/booti38
 grub-mkimage -d /usr/lib/grub/x86_64-efi/ -O x86_64-efi -o /home/tftp/grub/bootx64.efi -p '(tftp,192.168.1.54)/grub' efinet tftp
 ```
 192.168.1.54 is just an example, must be replaced with your own ip address.
+
 Create a simple "Hello world" file for the menu.
 >nano /home/tftp/grub/grub.cfg
 ```
