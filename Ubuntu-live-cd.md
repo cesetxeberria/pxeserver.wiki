@@ -34,7 +34,7 @@ label Ubuntu live
  menu clear
  kernel /livecds/ubuntu/vmlinuz
  initrd /livecds/ubuntu/initrd
- append panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu swap
+ append panic=10 ro boot=squash netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu swap
  ipappend 2 
 ```
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
@@ -44,7 +44,7 @@ If using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Ubuntu live" {
- linux /livecds/ubuntu/vmlinuz panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac} 
+ linux /livecds/ubuntu/vmlinuz panic=10 ro boot=squash netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac} 
  initrd /livecds/ubuntu/initrd
 }
 ```
@@ -57,7 +57,7 @@ If using ipxe
 :ubuntulive
 kernel /livecds/ubuntu/vmlinuz
 initrd /livecds/ubuntu/initrd
-imgargs vmlinuz initrd=initrd panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac}
+imgargs vmlinuz initrd=initrd panic=10 ro boot=squash netbot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/ubuntu ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac}
 boot ||
 goto MENU
 ```
