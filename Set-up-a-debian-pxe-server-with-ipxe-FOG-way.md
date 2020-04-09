@@ -31,7 +31,7 @@ item hello        Hello world
 item shell          ipxe shell
 choose --default return --timeout 5000 target && goto ${target}
  
-:tutoretza
+:hello
 echo "hello world"
 boot ||
 goto MENU
