@@ -34,7 +34,7 @@ label Debian live
  menu clear
  kernel /livecds/debian/vmlinuz
  initrd /livecds/debian/initrd.img
- append panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian swap
+ append panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian swap
  ipappend 2 
 ```
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
@@ -44,7 +44,7 @@ If using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Debian live" {
- linux /livecds/debian/vmlinuz panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac} 
+ linux /livecds/debian/vmlinuz panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif
  initrd /livecds/debian/initrd.img
 }
 ```
@@ -57,7 +57,7 @@ If using ipxe
 :debianlive
 kernel /livecds/debian/vmlinuz
 initrd /livecds/debian/initrd.img
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ip=dhcp swap network ksdevice=bootif BOOTIF=${netX/mac}
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.65:/home/tftp/livecds/debian ksdevice=bootif      
 boot ||
 goto MENU
 ```
