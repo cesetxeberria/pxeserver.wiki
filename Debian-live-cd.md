@@ -6,7 +6,7 @@ First of all we have to prepare our PXE server using one of these bootloaders
 
 We also need to configure a nfs server.
 
-Then we will download a debian live image from [here](https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso).
+Download a debian live image from [here](https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso).
 ```
 wget -c https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso
 ```
