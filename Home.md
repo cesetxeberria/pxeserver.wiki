@@ -34,11 +34,11 @@ Pros:
 Cons:
 * Can't do secure boot.
 
+[Setup a Debian PXE server with dnsmasq, ipxe & our own compiled files](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-debian-pxe-server-with-ipxe-using-custom-compiled-files)
+
 [Setup a Debian PXE server with dnsmasq, ipxe & FOG's precompiled files](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-debian-pxe-server-with-ipxe-using-FOG-files)
 
 [Setup a Debian PXE server with dnsmasq, ipxe & Debian's precompiled files](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-debian-pxe-server-with-ipxe-using-standard-debian-files)
-
-[Setup a Debian PXE server with dnsmasq, ipxe & our own compiled files](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-debian-pxe-server-with-ipxe-using-custom-compiled-files)
 
 ## Secure boot
 The only way to pxe-boot a computer using secure boot is to use grub. Sadly, when using a dhcp-proxy server grub doesn't get all the necessary info. So you must use a proper dhcp server.
