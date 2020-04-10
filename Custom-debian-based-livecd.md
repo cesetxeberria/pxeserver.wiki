@@ -1,4 +1,4 @@
-https://github.com/cesetxeberria/pxeserver/wiki/Debian-live-cd
+[Official debian live cd](https://github.com/cesetxeberria/pxeserver/wiki/Debian-live-cd)
 
 Install debootstrap and squashfs-tools
 ```
