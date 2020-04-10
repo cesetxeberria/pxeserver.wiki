@@ -49,7 +49,7 @@ dhcp-boot=net:ipxe,default.ipxe
 pxe-service=#ipxe,x86PC, "ipxe bios", ipxe/undionly.kpxe
 pxe-service=#ipxe,x86-64_efi, "ipxe efi", ipxe/ipxe.efi
 ```
-Little explanation: dnsmasq asks if the client is using ipxe (code 175). If it's true, it offers the default.ipxe script to boot. If it's false ("#" simbol means "not") it tells the client to boot with according ipxe file. After that the client boots via ipxe, so code 175 becomes true and it gets the script.
+Little explanation: dnsmasq asks if the client is using ipxe (code 175). If it's true, it offers the default.ipxe script to boot. If it's false ("#" simbol means "not") it tells the client to boot with the corresponding ipxe file. After that the client boots via ipxe, so code 175 becomes true and it gets the script.
 
 'eht0' in the first line and '192.168.1.54' in the third one are just examples. Must be filled with your own interface name and network address.
 You can get your interface name with
