@@ -102,6 +102,7 @@ Get initrd.img and vmlinuz files from the new system. Compress the filesystem us
 ```
 cp live/filesystem.dir/vmlinuz .
 cp live/filesystem.dir/initrd.img .
+mksquashfs live/filesystem.dir live/filesystem.squashfs
 rm -R live/filesystem.dir
 ```
 
