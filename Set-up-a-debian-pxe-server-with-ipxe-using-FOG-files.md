@@ -4,7 +4,7 @@ As root user install dnsmasq and atool. atool is just a script to extract compre
 ```
 apt-get install dnsmasq 
 ```
-Download and extract latest release of FOG. At this moment is 1.5.8
+Download and extract latest release of [FOG](https://fogproject.org/). At this moment is [1.5.8](https://github.com/FOGProject/fogproject/archive/1.5.8.tar.gz)
 ```
 wget https://github.com/FOGProject/fogproject/archive/1.5.8.tar.gz
 aunpack 1.5.8.tar.gz
