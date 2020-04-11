@@ -63,6 +63,11 @@ Now install minimum packages and execute tasksel, to select the rest of packages
 apt-get install linux-image-generic grub*- live-boot tasksel
 tasksel --new-install
 ```
+I don't know why, the live system doesn't get a good dns configuration. So I add some [openNIC dnss](https://www.opennic.org/) manually.
+>nano /etc/systemd/resolved.conf
+```
+DNS=193.183.98.66 151.80.222.79
+```
 
 Clean all the temporary files created by apt
 ```
