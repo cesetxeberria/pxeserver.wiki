@@ -8,7 +8,7 @@ Create a new folder for the tftp-root and ipxe.
 ```
 mkdir -p /home/tftp/ipxe
 ```
-Create an ipxe script to embed in the boot files.
+Create an ipxe script to embed in the boot files. It's based on [this one](https://github.com/FOGProject/fogproject/blob/master/src/ipxe/src/ipxescript) from project FOG.
 >nano /home/tftp/embed.ipxe
 ```
 #!ipxe
