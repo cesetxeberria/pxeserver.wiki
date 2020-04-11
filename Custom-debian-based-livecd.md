@@ -9,8 +9,6 @@ We also need to [configure it as a nfs server](https://github.com/cesetxeberria/
 
 Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a squashed installation (filesystem.squashfs).
 
-Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a squashed installation (filesystem.squashfs).
-
 # Prepare the files
 Install debootstrap and squashfs-tools
 ```
