@@ -65,7 +65,7 @@ First four commands create some override configuration for ifup and networking s
 
 Last command will prevent systemd from storing journal in hard disk.
 
-Now install minimum packages and execute tasksel, to select rest of packages to install.
+Now install minimum packages and execute tasksel, to select the rest of packages to install.
 ```
 apt-get install linux-image-amd64 live-boot sudo
 tasksel --new-install
@@ -82,7 +82,7 @@ rm -rf /var/cache/debconf/*-old
 rm -rf /var/lib/apt/lists/*
 ```
 
-umount the previously mounted special filesystems
+Umount the previously mounted special filesystems
 ```
 umount -df /dev/pts
 umount -df /sys
