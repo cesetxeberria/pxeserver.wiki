@@ -51,7 +51,7 @@ menuentry "Debian live" {
 }
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last part of the first command (ksdevice=bootif BOOTIF=${netX/mac}) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last part of the first command (ksdevice=bootif) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
 ## Using ipxe
 >nano /home/tftp/default.ipxe
@@ -64,4 +64,4 @@ boot ||
 goto MENU
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last part of the first command (ksdevice=bootif BOOTIF=${netX/mac}) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last part of the first command (ksdevice=bootif) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
