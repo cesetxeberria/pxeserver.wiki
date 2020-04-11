@@ -1,3 +1,4 @@
+# Prepare the server
 First of all we have to prepare our PXE server using one of these bootloaders
 
 * [Pxelinux](https://github.com/cesetxeberria/pxeserver/wiki/Pxelinux)
@@ -6,6 +7,7 @@ First of all we have to prepare our PXE server using one of these bootloaders
 
 We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
 
+# Get the files from an official Ubuntu iso
 Download a ubuntu live image from [here](http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-desktop-amd64.iso).
 ```
 wget -c http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-desktop-amd64.iso
@@ -25,9 +27,9 @@ mv /home/tftp/livecds/ubuntu/casper/vmlinuz /home/tftp/livecds/ubuntu/vmlinuz
 mv /home/tftp/livecds/ubuntu/casper/initrd /home/tftp/livecds/ubuntu/initrd
 ```
 
-Then add the livecd entry to your boot menu.
+# Add the livecd entry to your boot menu.
 
-If using pxelinux
+## Using pxelinux
 >nano /home/tftp/syslinux/bios/pxelinux.cfg/default
 ```
 label Ubuntu live
@@ -40,7 +42,7 @@ label Ubuntu live
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
 Last line (ipappend 2) is very important. When Ubuntu boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
-If using grub
+## Using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Ubuntu" {
@@ -53,7 +55,7 @@ menuentry "Ubuntu" {
 Remember tha 192.168.1.54 is just an example. You must use the ip of your own nfs server.
 Last part of the first command (ksdevice=bootif) is very important. When Ubuntu boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
-If using ipxe
+## Using ipxe
 >nano /home/tftp/default.ipxe
 ```
 :ubuntulive
