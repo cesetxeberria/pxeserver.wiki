@@ -31,7 +31,7 @@ debootstrap --arch=amd64 \
 focal live/squashfs-root http://es.archive.ubuntu.com/ubuntu/
 ```
 
-Keep in mid that this is a one-line command, it's written like this for readability. It will create a ubuntu "Focal Fossa" installation, for amd64 architecture inside "live/squashfs-root" directory. Rest of the options are pretty self-explanatory, [read the manual](https://manpages.debian.org/buster/debootstrap/debootstrap.8.en.html) if you have doubts.
+Keep in mid that this is a one-line command, it's written like this for readability. It will create an ubuntu "Focal Fossa" installation, for amd64 architecture inside "live/squashfs-root" directory. Rest of the options are pretty self-explanatory, [read the manual](https://manpages.debian.org/buster/debootstrap/debootstrap.8.en.html) if you have doubts.
 
 After finishing with debootstrap, enter the new system with chroot
 ```
@@ -51,7 +51,6 @@ Configure locale, keyboard, console settings and local time.
 ```
 dpkg-reconfigure locales
 dpkg-reconfigure keyboard-configuration
-setupcon
 dpkg-reconfigure tzdata
 ```
 Customize this file to prevent systemd from storing journal in hard disk.
@@ -109,7 +108,7 @@ label Custom Ubuntu live
  menu clear
  kernel /livecds/customubuntu/vmlinuz
  initrd /livecds/customubuntu/initrd.img
- append panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu swap
+ append panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu swap
  ipappend 2 
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
@@ -119,7 +118,7 @@ Last line (ipappend 2) is very important. When Ubuntu boots, it tries to get an 
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Custom Ubuntu live" {
- linux /livecds/customubuntu/vmlinuz panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu ksdevice=bootif
+ linux /livecds/customubuntu/vmlinuz panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu ksdevice=bootif
  initrd /livecds/customubuntu/initrd.img
 }
 ```
@@ -132,7 +131,7 @@ Last part of the first command (ksdevice=bootif) is very important. When Ubuntu 
 :customubuntulive
 kernel /livecds/customubuntu/vmlinuz
 initrd /livecds/customubuntu/initrd.img
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu ksdevice=bootif      
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu ksdevice=bootif      
 boot ||
 goto MENU
 ```
