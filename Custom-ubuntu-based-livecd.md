@@ -22,7 +22,7 @@ mkdir -p /home/tftp/livecds/customubuntu/live
 cd /home/tftp/livecds/customubuntu
 ```
 
-Use debootstrap to create a new debian installation.
+Use debootstrap to create a new ubuntu installation.
 ```
 debootstrap --arch=amd64 \
  --components=main,restricted,universe,multiverse --merged-usr \
@@ -111,7 +111,7 @@ label Custom Ubuntu live
  ipappend 2 
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last line (ipappend 2) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last line (ipappend 2) is very important. When Ubuntu boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
 ## Using grub
 >nano /home/tftp/grub/grub.cfg
@@ -122,12 +122,12 @@ menuentry "Custom Ubuntu live" {
 }
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last part of the first command (ksdevice=bootif) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last part of the first command (ksdevice=bootif) is very important. When Ubuntu boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
 ## Using ipxe
 >nano /home/tftp/default.ipxe
 ```
-:customdebianlive
+:customubuntulive
 kernel /livecds/customubuntu/vmlinuz
 initrd /livecds/customubuntu/initrd.img
 imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/customubuntu ksdevice=bootif      
@@ -135,4 +135,4 @@ boot ||
 goto MENU
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
-Last part of the first command (ksdevice=bootif) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
+Last part of the first command (ksdevice=bootif) is very important. When Ubuntu boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
