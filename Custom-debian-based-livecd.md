@@ -1,4 +1,14 @@
 # Prepare the server
+First of all we have to prepare our PXE server using one of these bootloaders
+
+* [Pxelinux](https://github.com/cesetxeberria/pxeserver/wiki/Pxelinux)
+* [GRUB](https://github.com/cesetxeberria/pxeserver/wiki/GRUB)
+* [ipxe](https://github.com/cesetxeberria/pxeserver/wiki/ipxe)
+
+We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
+
+Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a squashed installation (filesystem.squashfs).
+
 # Get the files
 Install debootstrap and squashfs-tools
 ```
