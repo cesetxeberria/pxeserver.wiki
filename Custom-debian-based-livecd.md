@@ -1,5 +1,5 @@
-[Official debian live cd](https://github.com/cesetxeberria/pxeserver/wiki/Debian-live-cd)
-
+# Prepare the server
+# Get the files
 Install debootstrap and squashfs-tools
 ```
 apt-get install debootstrap squashfs-tools
@@ -17,7 +17,7 @@ debootstrap --arch=amd64 --include=locales,keyboard-configuration,console-setup 
 buster live/filesystem.dir http://ftp.fr.debian.org/debian
 ```
 
-Keep in mid that this is a one-line command, it's written like this for readability. It will create a debian buster installation, for amd64 architecture inside "live/filesystem.dir" directory. Rest of the options are pretty self-explanatory, [read the manual](https://linux.die.net/man/8/debootstrap) if you have doubts.
+Keep in mid that this is a one-line command, it's written like this for readability. It will create a debian buster installation, for amd64 architecture inside "live/filesystem.dir" directory. Rest of the options are pretty self-explanatory, [read the manual](https://manpages.debian.org/buster/debootstrap/debootstrap.8.en.html) if you have doubts.
 
 After finishing with debootstrap, enter the new system with chroot
 ```
@@ -95,9 +95,9 @@ cp live/filesystem.dir/initrd.img .
 rm -R live/filesystem.dir
 ```
 
-Add the livecd entry to your boot menu.
+# Add the livecd entry to your boot menu.
 
-If using pxelinux
+## Using pxelinux
 >nano /home/tftp/syslinux/bios/pxelinux.cfg/default
 ```
 label Custom Debian live
@@ -110,7 +110,7 @@ label Custom Debian live
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
 Last line (ipappend 2) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
-If using grub
+## Using grub
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Custom Debian live" {
@@ -121,7 +121,7 @@ menuentry "Custom Debian live" {
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
 Last part of the first command (ksdevice=bootif) is very important. When Debian boots, it tries to get an ip address using dhcp, but as we are booting from pxe he already has one. With this line we are telling the system to keep it.
 
-If using ipxe
+## Using ipxe
 >nano /home/tftp/default.ipxe
 ```
 :customdebianlive
