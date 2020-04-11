@@ -8,6 +8,8 @@ First of all we have to prepare our PXE server using one of these bootloaders
 We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
 
 # Get the files from an official Ubuntu iso
+If you prefer to create your own, see here.
+
 Download a ubuntu live image from [here](http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-desktop-amd64.iso).
 ```
 wget -c http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-desktop-amd64.iso
