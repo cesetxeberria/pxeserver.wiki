@@ -10,6 +10,8 @@ We also need to [configure it as a nfs server](https://github.com/cesetxeberria/
 Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a squashed installation (filesystem.squashfs).
 
 # Prepare the files
+If you prefer to use an official iso, see [here](https://github.com/cesetxeberria/pxeserver/wiki/Ubuntu-live-cd).
+
 Install debootstrap and squashfs-tools. As we are installing the newest ubuntu release (Focal Fossa) and current debian stable release is older, we need to use [debootstrap from sid](https://packages.debian.org/sid/debootstrap).
 ```
 apt-get install squashfs-tools
