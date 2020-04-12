@@ -20,6 +20,7 @@ mount Win10_1909_English_x32.iso iso
 cp -r iso /home/tftp/windows/WinInstaller
 umount iso
 rmdir iso
+rm Win10_1909_English_x32.iso
 ```
 
 Remember to replace <iso url> with the actual iso url.
