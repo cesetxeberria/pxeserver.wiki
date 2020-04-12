@@ -38,7 +38,7 @@ label Debian live
  menu clear
  kernel /livecds/debian/vmlinuz
  initrd /livecds/debian/initrd.img
- append panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian swap
+ append panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian swap
  ipappend 2 
 ```
 Remember that 192.168.1.54 is just an example. You must use the ip of your own nfs server.
@@ -48,7 +48,7 @@ Last line (ipappend 2) is very important. When Debian boots, it tries to get an 
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Debian live" {
- linux /livecds/debian/vmlinuz panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif
+ linux /livecds/debian/vmlinuz panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif
  initrd /livecds/debian/initrd.img
 }
 ```
@@ -61,7 +61,7 @@ Last part of the first command (ksdevice=bootif) is very important. When Debian 
 :debianlive
 kernel /livecds/debian/vmlinuz
 initrd /livecds/debian/initrd.img
-imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live netboot=nfs root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif      
+imgargs vmlinuz initrd=initrd.img panic=10 ro boot=live root=/dev/nfs nfsroot=192.168.1.54:/home/tftp/livecds/debian ksdevice=bootif      
 boot ||
 goto MENU
 ```
