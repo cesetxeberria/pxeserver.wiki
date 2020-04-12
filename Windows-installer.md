@@ -23,7 +23,7 @@ rmdir isodir
 rm Win10_1909_English_x32.iso
 ```
 
-Remember to replace <iso url> with the actual iso url.
+Remember to replace `iso url` with the actual iso url.
 
 # Load Windows PE img using memdisk (syslinux and grub bios only)
 This method is for bios clients only. There's no way to boot a Windows PE image with memdisk in uefi mode.
