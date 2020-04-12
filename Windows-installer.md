@@ -7,38 +7,44 @@ First of all we have to prepare our PXE server using one of these bootloaders
 
 We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
 
-Get the [Windows 10 installation iso](https://www.microsoft.com/en-us/software-download/windows10ISO). Get the link and download it using wget.
-
-# Prepare Windows PE img for memdisk (syslinux and grub bios only)
-
-As root user install wimtools and cabextract
+Create a new folder to store windows installation files inside your NFS server.
 ```
-apt-get install wimtools cabextract
+mkdir -p /home/tftp/windows
 ```
 
-Create a new folder for the img file and copy memdisk to this folder.
+Get the [Windows 10 installation iso](https://www.microsoft.com/en-us/software-download/windows10ISO). Get the link and download it using wget. Then mount it, copy it to the newly created folder and umount it.
 ```
-mkdir -p /home/tftp/winpeimg
-cp /usr/lib/syslinux/memdisk /home/tftp/winpeimg/
-```
-
-Enter the newly created directory, create a new one and mount the Windows 10 installation iso. Then create a minimal Windows PE image using mkwinpeimg and umount the iso.
-```
-cd /home/tftp/winpeimg
+wget <iso url>
 mkdir iso
 mount Win10_1909_English_x32.iso iso
-mkwinpeimg --windows-dir=./iso winpe.img
+cp -r iso /home/tftp/windows/WinInstaller
 umount iso
+rmdir iso
 ```
 
-## Add Windows PE img to your boot menu.
+Remember to replace <iso url> with the actual iso url.
+
+# Load Windows PE img using memdisk (syslinux and grub bios only)
+
+As root user install wimtools, cabextract and syslinux.
+```
+apt-get install wimtools cabextract syslinux
+```
+
+Copy memdisk to `/home/tftp/windows` and create a minimal Windows PE image using `mkwinpeimg`.
+```
+cp /usr/lib/syslinux/memdisk /home/tftp/windows/
+mkwinpeimg --windows-dir=/home/tftp/windows/WinInstaller /home/tftp/windows/winpe.img
+```
+
+## Add Windows PE memdisk image to your boot menu.
 This method is for bios clients only. There's no way to boot a Windows PE image with memdisk in uefi mode.
 ### Using syslinux
 >nano /home/tftp/syslinux/bios/pxelinux.cfg/default
 ```
 label WindowsPE
- kernel tftp/winpeimg/memdisk  
- initrd tftp/winpeimg/winpe.img    
+ kernel tftp/windows/memdisk  
+ initrd tftp/windows/winpe.img    
  append raw
 ```
 
@@ -46,13 +52,13 @@ label WindowsPE
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Windows PE img" {
- linux /systems/winpeimg/memdisk raw
- initrd /systems/winpeimg/winpe.img
+ linux /systems/windows/memdisk raw
+ initrd /systems/windows/winpe.img
 }
 ```
 
-# Prepare Windows PE files for wimboot (grub and ipxe only)
-Create a new folder for the Windows PE files. Enter the newly created directory, download latest [wimboot](https://github.com/ipxe/wimboot) release and extract it.
+# Load Windows PE files using wimboot (grub and ipxe only)
+Download latest [wimboot](https://github.com/ipxe/wimboot) release, extract it and copy it to `to `/home/tftp/windows`.
 
 ```
 mkdir -p /home/tftp/winpewim
@@ -63,16 +69,12 @@ cp wimboot-2.6.0-signed/wimboot .
 rm -R wimboot-2.6.0-signed
 ```
 
-Create a new directory and mount the Windows 10 installation iso. Then copy `boot/bcd`, `boot/boot.sdi` and `sources/boot.wim` files and umount the iso.
+Now copy `boot/bcd`, `boot/boot.sdi` and `sources/boot.wim` files.
 
 ```
-cd /home/tftp/winpeimg
-mkdir iso
-mount Win10_1909_English_x32.iso iso
-cp iso/boot/bcd .
-cp iso/boot/boot.sdi .
-cp iso/sources/boot.wim .
-umount iso
+cp /home/tftp/windows/WinInstaller/boot/bcd /home/tftp/windows/
+cp /home/tftp/windows/WinInstaller/boot/boot.sdi /home/tftp/windows/
+cp /home/tftp/windows/WinInstaller/sources/boot.wim /home/tftp/windows/
 ```
 
 ## Add wimboot to your boot menu.
@@ -81,10 +83,10 @@ This method doesn't work with syslinux or grub in efi clients. ipxe works on bot
 >nano /home/tftp/grub/grub.cfg
 ```
 menuentry "Windows PE" {
- linux /systems/winpewim/wimboot
- initrd /systems/winpewim/bcd
- initrd /systems/winpewim/boot.sdi
- initrd /systems/winpewim/boot.wim
+ linux /systems/windows/wimboot
+ initrd /systems/windows/bcd
+ initrd /systems/windows/boot.sdi
+ initrd /systems/windows/boot.wim
 }
 ```
 
@@ -92,10 +94,10 @@ menuentry "Windows PE" {
 >nano /home/tftp/ipxe/default.ipxe
 ```
 :winpe
-kernel /systems/winpewim/wimboot gui
-initrd /systems/winpewim/bcd BCD
-initrd /systems/winpewim/boot.sdi boot.sdi
-initrd /systems/winpewim/boot.wim boot.wim
+kernel /systems/windows/wimboot gui
+initrd /systems/windows/bcd BCD
+initrd /systems/windows/boot.sdi boot.sdi
+initrd /systems/windows/boot.wim boot.wim
 boot ||
 goto MENU
 ```
