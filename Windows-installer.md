@@ -5,9 +5,7 @@ First of all we have to prepare our PXE server using one of these bootloaders
 * [GRUB](https://github.com/cesetxeberria/pxeserver/wiki/GRUB)
 * [ipxe](https://github.com/cesetxeberria/pxeserver/wiki/ipxe)
 
-We also need to [configure it as a nfs server](https://github.com/cesetxeberria/pxeserver/wiki/Set-up-a-NFS-server).
-
-Create a new folder to store windows installation files inside your NFS server.
+Create a new folder to store windows installation files.
 ```
 mkdir -p /home/tftp/windows
 ```
