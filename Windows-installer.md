@@ -61,7 +61,7 @@ menuentry "Windows PE img" {
 # Load Windows PE files using wimboot (grub and ipxe only)
 This method doesn't work with syslinux or grub in efi clients. ipxe works on both bios and efi clients. 
 
-Download latest [wimboot](https://github.com/ipxe/wimboot) release, extract it and copy it to `to `/home/tftp/windows`.
+Download latest [wimboot](https://github.com/ipxe/wimboot) release, extract it and copy it to to `/home/tftp/windows`.
 
 ```
 mkdir -p /home/tftp/winpewim
