@@ -2,7 +2,7 @@ Download [debian netinst iso](https://cdimage.debian.org/debian-cd/current/amd64
 
 As root user install dnsmasq and atool. atool is just a script to extract compressed files easily.
 ```
-apt-get install dnsmasq 
+apt-get install dnsmasq atool
 ```
 Download and extract latest release of [FOG](https://fogproject.org/). At this moment is [1.5.8](https://github.com/FOGProject/fogproject/archive/1.5.8.tar.gz)
 ```
