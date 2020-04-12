@@ -6,7 +6,7 @@ Live-cds are great for using as rescue systems. Our tftp server will offer the k
 [Ubuntu livecd](https://github.com/cesetxeberria/pxeserver/wiki/Ubuntu-live-cd)
 
 # Create your custom live-cds
-Official livecds are good, but aren't optimized for NFS root. When shutting down Debian, systemd turns off the network and computer hangs at this final step. So it isn't totally off unless you unplug it. To fix this issue it's possible to build your own livecd. In this way, it will be optimized for your needs too.
+Official livecds are good, but aren't optimized for NFS root. When shutting down Debian, for example, systemd turns off the network and computer hangs at this final step. So it isn't totally off unless you unplug it. To fix this issue it's possible to build your own livecd. In this way, it will be optimized for your needs too.
 
 ### Debian
 I've written two scripts to automatize the process: [createdebian](https://github.com/cesetxeberria/pxeserver/blob/master/createdebian.sh) and [insidedebian](https://github.com/cesetxeberria/pxeserver/blob/master/insidedebian.sh). It's possible to just download and execute them. Don't do it blindly, read them carefully before executing. Never trust some other persons scripts.
