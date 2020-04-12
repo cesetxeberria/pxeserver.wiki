@@ -15,11 +15,11 @@ mkdir -p /home/tftp/windows
 Get the [Windows 10 installation iso](https://www.microsoft.com/en-us/software-download/windows10ISO). Get the link and download it using wget. Then mount it, copy it to the newly created folder and umount it.
 ```
 wget <iso url>
-mkdir iso
-mount Win10_1909_English_x32.iso iso
-cp -r iso /home/tftp/windows/WinInstaller
-umount iso
-rmdir iso
+mkdir isodir
+mount Win10_1909_English_x32.iso isodir
+cp -r isodir /home/tftp/windows/WinInstaller
+umount isodir
+rmdir isodir
 rm Win10_1909_English_x32.iso
 ```
 
