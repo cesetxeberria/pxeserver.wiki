@@ -26,6 +26,7 @@ rm Win10_1909_English_x32.iso
 Remember to replace <iso url> with the actual iso url.
 
 # Load Windows PE img using memdisk (syslinux and grub bios only)
+This method is for bios clients only. There's no way to boot a Windows PE image with memdisk in uefi mode.
 
 As root user install wimtools, cabextract and syslinux.
 ```
@@ -39,7 +40,6 @@ mkwinpeimg --windows-dir=/home/tftp/windows/WinInstaller /home/tftp/windows/winp
 ```
 
 ## Add Windows PE memdisk image to your boot menu.
-This method is for bios clients only. There's no way to boot a Windows PE image with memdisk in uefi mode.
 ### Using syslinux
 >nano /home/tftp/syslinux/bios/pxelinux.cfg/default
 ```
@@ -59,6 +59,8 @@ menuentry "Windows PE img" {
 ```
 
 # Load Windows PE files using wimboot (grub and ipxe only)
+This method doesn't work with syslinux or grub in efi clients. ipxe works on both bios and efi clients. 
+
 Download latest [wimboot](https://github.com/ipxe/wimboot) release, extract it and copy it to `to `/home/tftp/windows`.
 
 ```
@@ -79,7 +81,6 @@ cp /home/tftp/windows/WinInstaller/sources/boot.wim /home/tftp/windows/
 ```
 
 ## Add wimboot to your boot menu.
-This method doesn't work with syslinux or grub in efi clients. ipxe works on both bios and efi clients. 
 ### Using grub
 >nano /home/tftp/grub/grub.cfg
 ```
