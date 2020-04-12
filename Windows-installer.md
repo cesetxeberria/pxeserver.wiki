@@ -9,7 +9,7 @@ We also need to [configure it as a nfs server](https://github.com/cesetxeberria/
 
 Get the [Windows 10 installation iso](https://www.microsoft.com/en-us/software-download/windows10ISO). Get the link and download it using wget.
 
-# Prepare Windows PE img for memdisk
+# Prepare Windows PE img for memdisk (syslinux and grub bios only)
 
 As root user install wimtools and cabextract
 ```
@@ -51,7 +51,7 @@ menuentry "Windows PE img" {
 }
 ```
 
-# Prepare Windows PE files for wimboot
+# Prepare Windows PE files for wimboot (grub and ipxe only)
 Create a new folder for the Windows PE files. Enter the newly created directory, download latest [wimboot](https://github.com/ipxe/wimboot) release and extract it.
 
 ```
