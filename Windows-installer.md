@@ -14,7 +14,7 @@ mkdir -p /home/tftp/windows
 
 Get the [Windows 10 installation iso](https://www.microsoft.com/en-us/software-download/windows10ISO). Get the link and download it using wget. Then mount it, copy it to the newly created folder and umount it.
 ```
-wget <iso url>
+wget iso_url
 mkdir isodir
 mount Win10_1909_English_x32.iso isodir
 cp -r isodir /home/tftp/windows/WinInstaller
@@ -23,7 +23,7 @@ rmdir isodir
 rm Win10_1909_English_x32.iso
 ```
 
-Remember to replace `iso url` with the actual iso url.
+Remember to replace `iso_url` with the actual iso url.
 
 # Load Windows PE img using memdisk (syslinux and grub bios only)
 This method is for bios clients only. There's no way to boot a Windows PE image with memdisk in uefi mode.
