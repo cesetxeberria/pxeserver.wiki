@@ -11,7 +11,7 @@ Official livecds are good, but aren't optimized for NFS root. When shutting down
 You can also modify `/etc/fstab` to mount `/home` folder via NFS and use them as a persistent live-cds.
 
 ### Debian
-I've written two scripts to automatize the process: [createdebian](https://github.com/cesetxeberria/pxeserver/blob/master/createdebian.sh) and [insidedebian](https://github.com/cesetxeberria/pxeserver/blob/master/insidedebian.sh). It's possible to just download and execute them. Don't do it blindly, read them carefully before executing. Never trust some other person's scripts.
+I've written two scripts to automatize the process: [createdebian](https://github.com/cesetxeberria/pxeserver/blob/master/createdebian.sh) and [insidedebian](https://github.com/cesetxeberria/pxeserver/blob/master/insidedebian.sh). It's possible to just download and execute them. Don't do it blindly, read them carefully before executing. Never trust someone else's scripts.
 
 ´´´
 mkdir -p /home/tftp/livesystems/customdebian
@@ -25,7 +25,7 @@ There's also a [howto build a custom Debian livecd step by step guide](https://g
 
 ### Ubuntu
 
-I've written two scripts to automatize the process: [createubuntu](https://github.com/cesetxeberria/pxeserver/blob/master/createubuntu.sh) and [insideubuntu](https://github.com/cesetxeberria/pxeserver/blob/master/insideubuntu.sh). It's possible to just download and execute them. Don't do it blindly, read them carefully before executing. Never trust some other person's scripts.
+I've written two scripts to automatize the process: [createubuntu](https://github.com/cesetxeberria/pxeserver/blob/master/createubuntu.sh) and [insideubuntu](https://github.com/cesetxeberria/pxeserver/blob/master/insideubuntu.sh). It's possible to just download and execute them. Don't do it blindly, read them carefully before executing. Never trust someone else's scripts.
 
 ´´´
 mkdir -p /home/tftp/livesystems/customubuntu
