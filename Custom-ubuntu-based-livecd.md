@@ -12,10 +12,10 @@ Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a 
 # Prepare the files
 If you prefer to use an official iso, see [here](https://github.com/cesetxeberria/pxeserver/wiki/Ubuntu-live-cd).
 
-Install debootstrap and squashfs-tools. As we are installing the newest ubuntu release (Focal Fossa) and current debian stable release is older, we need to use [debootstrap from sid](https://packages.debian.org/sid/debootstrap).
+Install debootstrap and squashfs-tools. As we are installing the newest ubuntu release (Focal Fossa) and current debian stable release is older, we need to use [debootstrap from focal](http://es.archive.ubuntu.com/ubuntu/pool/main/d/debootstrap/debootstrap_1.0.118ubuntu1_all.deb).
 ```
 apt-get install squashfs-tools
-wget -c http://ftp.us.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.123_all.deb
+wget -c http://es.archive.ubuntu.com/ubuntu/pool/main/d/debootstrap/debootstrap_1.0.118ubuntu1_all.deb
 dpkg -i debootstrap_1.0.123_all.deb
 ```
 Create a new folder for the custom system, with a subfolder named "live" inside. Go to the newly created directory (not the subfolder).
