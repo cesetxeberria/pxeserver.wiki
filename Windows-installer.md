@@ -56,7 +56,7 @@ menuentry "Windows PE img" {
 }
 ```
 
-# Load Windows PE files using wimboot (grub and ipxe only)
+# Load Windows PE files using wimboot
 This method doesn't work with syslinux or grub in efi clients. ipxe works on both bios and efi clients. 
 
 As root user install dnsmasq and atool. `atool` is just a script to extract compressed files easily. Download latest [wimboot](https://github.com/ipxe/wimboot) release, extract it and copy it to to `/home/tftp/windows`.
@@ -78,6 +78,14 @@ cp /home/tftp/windows/WinInstaller/sources/boot.wim /home/tftp/windows/
 ```
 
 ## Add wimboot to your boot menu.
+### Using syslinux
+>nano /home/tftp/syslinux/bios/pxelinux.cfg/default
+```
+LABEL wimbootpe
+ com32 linux.c32
+ append tftp/windows/wimboot initrdfile=tftp/windows/bcd,tftp/windows/boot.sdi,tftp/windows/boot.wim
+```
+
 ### Using grub
 >nano /home/tftp/grub/grub.cfg
 ```
