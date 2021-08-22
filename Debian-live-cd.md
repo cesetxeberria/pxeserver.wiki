@@ -10,15 +10,15 @@ We also need to [configure it as a nfs server](https://github.com/cesetxeberria/
 # Get the files from an official Debian iso
 If you prefer to create your own, see [here](https://github.com/cesetxeberria/pxeserver/wiki/Custom-debian-based-livecd).
 
-Download a debian live image from [here](https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso).
+Download a debian live image from [here](https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-11.0.0-amd64-standard.iso).
 ```
-wget -c https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-10.3.0-amd64-standard.iso
+wget -c https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-11.0.0-amd64-standard.iso
 ```
 
 Once downloaded, create a directory to mount the iso file and mount it. Then create a new folder inside the tftp-root and copy all the needed files there.
 ```
 mkdir -p /home/tftp/livecds/debian/iso
-mount debian-live-10.3.0-amd64-standard.iso /home/tftp/livecds/debian/iso
+mount debian-live-11.0.0-amd64-standard.iso /home/tftp/livecds/debian/iso
 cp -r /home/tftp/livecds/debian/iso/live /home/tftp/livecds/debian/
 ```
 This will copy some files, `config-4.19.0-8-amd64  filesystem.squashfs  initrd.img-4.19.0-8-amd64  System.map-4.19.0-8-amd64  vmlinuz-4.19.0-8-amd64` 
