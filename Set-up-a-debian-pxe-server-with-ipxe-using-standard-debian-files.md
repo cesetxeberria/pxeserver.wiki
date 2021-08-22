@@ -1,4 +1,4 @@
-Download [debian netinst iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-10.3.0-amd64-netinst.iso), burn it to a cd or a usb and install. Just the minimal install will suffice.
+Download [debian netinst iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-11.0.0-amd64-netinst.iso), burn it to a cd or a usb and install. Just the minimal install will suffice.
 
 As root user install dnsmasq and ipxe
 ```
