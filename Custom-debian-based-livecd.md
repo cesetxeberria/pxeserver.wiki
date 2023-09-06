@@ -12,7 +12,7 @@ Now we need to get 3 files: a kernel (vmlinuz), an initramfs (initrd.img) and a 
 # Prepare the files
 Install debootstrap and squashfs-tools
 ```
-apt-get install debootstrap squashfs-tools
+apt install debootstrap squashfs-tools
 ```
 Create a new folder for the custom system, with a subfolder named "live" inside. Go to the newly created directory (not the subfolder).
 ```
@@ -67,15 +67,15 @@ Last command will prevent systemd from storing journal in hard disk.
 
 Now install minimum packages and execute tasksel, to select the rest of packages to install.
 ```
-apt-get install linux-image-amd64 live-boot sudo
+apt install linux-image-amd64 live-boot sudo
 tasksel --new-install
 ```
 
 Clean all the temporary files created by apt
 ```
-apt-get clean
-apt-get autoclean
-apt-get autoremove
+apt clean
+apt autoclean
+apt autoremove
 rm -rf /var/cache/apt/archives/*.deb
 rm -rf /var/cache/apt/archives/partial/*
 rm -rf /var/cache/debconf/*-old
