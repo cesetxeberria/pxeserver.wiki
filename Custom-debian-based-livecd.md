@@ -23,15 +23,15 @@ cd /home/tftp/livecds/customdebian
 Use debootstrap to create a new debian installation.
 ```
 debootstrap --arch=amd64 --include=locales,keyboard-configuration,console-setup \
---components=main,contrib,non-free --merged-usr \
-buster live/filesystem.dir http://ftp.fr.debian.org/debian
+--components=main,contrib,non-free,non-free-firmware --merged-usr \
+bookworm live/squashfs-root http://deb.debian.org/debian
 ```
 
-Keep in mid that this is a one-line command, it's written like this for readability. It will create a debian buster installation, for amd64 architecture inside "live/filesystem.dir" directory. Rest of the options are pretty self-explanatory, [read the manual](https://manpages.debian.org/buster/debootstrap/debootstrap.8.en.html) if you have doubts.
+Keep in mid that this is a one-line command, it's written like this for readability. It will create a debian buster installation, for amd64 architecture inside "live/squashfs-root" directory. Rest of the options are pretty self-explanatory, [read the manual](https://manpages.debian.org/buster/debootstrap/debootstrap.8.en.html) if you have doubts.
 
 After finishing with debootstrap, enter the new system with chroot
 ```
-LANG=C.UTF-8 chroot ./live/filesystem.dir
+LANG=C.UTF-8 chroot ./live/squashfs-root
 ```
 
 First part of the command (LANG=C.UTF-8) isn't mandatory but can help if you want to create a system with different locale settings than yours.
@@ -100,10 +100,10 @@ Remember to replace "username" with your own user name.
 
 Get initrd.img and vmlinuz files from the new system. Compress the filesystem using mksquash and delete the uncompressed folder.
 ```
-cp live/filesystem.dir/vmlinuz .
-cp live/filesystem.dir/initrd.img .
-mksquashfs live/filesystem.dir live/filesystem.squashfs
-rm -R live/filesystem.dir
+cp live/squashfs-root/vmlinuz .
+cp live/squashfs-root/initrd.img .
+mksquashfs live/squashfs-root live/filesystem.squashfs
+rm -R live/squashfs-root
 ```
 
 # Add the livecd entry to your boot menu.
